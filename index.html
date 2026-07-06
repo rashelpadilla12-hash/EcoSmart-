@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoRecicla App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --verde-principal: #2ecc71;
+            --verde-oscuro: #27ae60;
+            --azul-eco: #3498db;
+            --azul-oscuro: #2980b9;
+            --blanco: #ffffff;
+            --gris-fondo: #f4f9f4;
+            --texto: #2c3e50;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--gris-fondo);
+            color: var(--texto);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 15px;
+        }
+
+        /* Contenedor tipo Celular */
+        .app-container {
+            background: var(--blanco);
+            width: 100%;
+            max-width: 400px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Encabezado */
+        header {
+            background: linear-gradient(135deg, var(--verde-principal), var(--azul-eco));
+            color: var(--blanco);
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom-left-radius: 25px;
+            border-bottom-right-radius: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        header .logo-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            animation: spin 20s linear infinite;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* Contenido Principal */
+        main {
+            padding: 25px 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            text-align: center;
+        }
+
+        .bienvenida {
+            font-size: 1rem;
+            color: #7f8c8d;
+            line-height: 1.5;
+        }
+
+        /* Contador de Puntos */
+        .score-card {
+            background: linear-gradient(135deg, #ffffff, #eef7f2);
+            border: 2px solid #e0f2e9;
+            padding: 15px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .score-card i {
+            font-size: 2rem;
+            color: #f1c40f;
+        }
+
+        .score-text {
+            text-align: left;
+        }
+
+        .score-text p {
+            font-size: 0.85rem;
+            color: #95a5a6;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .score-text span {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--texto);
+        }
+
+        /* Botón de Acción */
+        .btn-registrar {
+            background: linear-gradient(135deg, var(--verde-principal), var(--verde-oscuro));
+            color: var(--blanco);
+            border: none;
+            padding: 18px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4);
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-registrar:active {
+            transform: scale(0.98);
+            box-shadow: 0 2px 8px rgba(46, 204, 113, 0.4);
+        }
+
+        /* Mensaje de Éxito Alerta */
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* Sección Recompensas */
+        .recompensas-section {
+            background-color: #ebf5fb;
+            border-left: 5px solid var(--azul-eco);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: left;
+        }
+
+        .recompensas-section h3 {
+            color: var(--azul-oscuro);
+            font-size: 1rem;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .recompensas-section p {
+            font-size: 0.85rem;
+            color: #546e7a;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 15px;
+            font-size: 0.8rem;
+            color: #bdc3c7;
+        }
+
+        /* Animaciones */
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <header>
+            <div class="logo-icon"><i class="fa-solid fa-leaf"></i></div>
+            <h1>EcoRecicla</h1>
+        </header>
+
+        <main>
+            <p class="bienvenida">¡Bienvenido a tu app de cuidado ambiental! Cada pequeña acción cuenta. Registra tu reciclaje diario y acumula puntos para salvar el planeta.</p>
+            
+            <div class="score-card">
+                <i class="fa-solid fa-star animate-star"></i>
+                <div class="score-text">
+                    <p>Mis Puntos Eco</p>
+                    <span id="contador-puntos">0</span>
+                </div>
+            </div>
+
+            <div id="mensaje-exito" class="alert-success">
+                <i class="fa-solid fa-circle-check"></i> ¡Reciclaje registrado con éxito! Has ganado 10 puntos.
+            </div>
+
+            <button id="btn-registrar" class="btn-registrar">
+                <i class="fa-solid fa-recycle"></i> Registrar reciclaje
+            </button>
+
+            <div class="recompensas-section">
+                <h3><i class="fa-solid fa-gift"></i> Mis recompensas</h3>
+                <p>¡Sigue sumando! Al llegar a los <strong>100 puntos</strong> de reciclaje, podrás reclamar un increíble premio en tu escuela.</p>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Proyecto Escolar EcoRecicla</p>
+        </footer>
+    </div>
+
+    <script>
+        let puntos = 0;
+        const btnRegistrar = document.getElementById('btn-registrar');
+        const contadorPuntos = document.getElementById('contador-puntos');
+        const mensajeExito = document.getElementById('mensaje-exito');
+
+        btnRegistrar.addEventListener('click', () => {
+            // Aumentar puntos
+            puntos += 10;
+            contadorPuntos.innerText = puntos;
+
+            // Mostrar mensaje de éxito
+            mensajeExito.style.display = 'block';
+
+            // Ocultar el mensaje automáticamente después de 3.5 segundos para no saturar la pantalla
+            setTimeout(() => {
+                mensajeExito.style.display = 'none';
+            }, 3500);
+        });
+    </script>
+</body>
+</html>
